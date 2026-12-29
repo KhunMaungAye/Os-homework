@@ -1,0 +1,27 @@
+===BEGIN DNS CHALLENGE SUBMISSION===
+student_id: 6705140019
+assigned_zone: quartz.lab
+timestamp: 2026-12-29T10:05:19Z
+---[zone file: /etc/bind/db.quartz.lab]---
+$TTL 86400
+@     IN  SOA  ns1.quartz.lab. admin.quartz.lab. (
+            2026122901  ; serial
+            3600        ; refresh
+            1800        ; retry
+            604800      ; expire
+            86400 )     ; minimum
+@     IN  NS   ns1.quartz.lab.
+ns1   IN  A    192.168.79.1
+www   IN  A    192.168.79.43
+mail  IN  A    192.168.79.78
+portal IN  A    192.168.79.142
+---[named-checkzone]---
+zone quartz.lab/IN: loaded serial 2026122901
+OK
+---[dig @127.0.0.1 www.quartz.lab]---
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59414
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags:; udp: 1232
+;www.quartz.lab.			IN	A
+www.quartz.lab.		86400	IN	A	192.168.79.43
+===END DNS CHALLENGE SUBMISSION===
